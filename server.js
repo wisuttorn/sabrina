@@ -1,5 +1,5 @@
 const http=require('http'),fs=require('fs'),path=require('path'),crypto=require('crypto');
-const PORT=process.env.PORT||3000, HOST=process.env.HOST||'0.0.0.0', LECTURER_KEY=process.env.LECTURER_KEY||'Buss512';
+const PORT=process.env.PORT||3000, HOST=process.env.HOST||'0.0.0.0', LECTURER_KEY=process.env.LECTURER_KEY||'Buss512Buss512';
 const sessions=new Map();
 function session(id){if(!sessions.has(id))sessions.set(id,{slide:0,revealed:{},responses:{},clients:new Set(),participants:new Set()});return sessions.get(id)}
 function send(res,status,obj){res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}
