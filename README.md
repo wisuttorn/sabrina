@@ -44,3 +44,13 @@ The first page is a large-text BUSS512 course cover with Subject Coordinator: Dr
 ## Masked lecturer password entry
 
 The Lecturer View now uses a password dialog (`index.html`) with `type="password"`, replacing the visible JavaScript `prompt()` previously in `app.js`. The default is `Buss512Buss512` and is case-sensitive. The password field clears after a failed attempt. GitHub Pages still performs only client-side checking and cannot securely protect lecturer access.
+
+## December update: welcome QR and lecturer notes
+
+The Topic 1 welcome page displays the QR code linking to `https://wisuttorn.github.io/sabrina/?session=4826&role=student`. Lecturer notes have been removed from teaching slides. Lecturer answer reveal and anonymous results controls remain.
+
+## Presenter icon and slide following
+
+The text Lecturer View and Student View buttons were removed. A lock icon beside the AUT logo opens password-protected presenter access. Scanning the QR opens the course cover directly. The presenter can broadcast the cover, topic welcome, and all 25 slides; student devices following the presenter update when the server broadcasts slide changes. Back and Next switch students to independent navigation; Follow Lecturer rejoins.
+
+**Important:** GitHub Pages alone does not run the server, so slide following will not work on `wisuttorn.github.io` until a real-time backend is deployed and connected. The files in this package provide the Node.js server implementation for deployment elsewhere.
