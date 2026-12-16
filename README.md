@@ -5,7 +5,7 @@
 1. Install Node.js 18+ (no npm packages required).
 2. In this folder run:
 
-   `LECTURER_KEY='choose-a-private-long-password' node server.js`
+   `node server.js`
 
 3. Open `http://localhost:3000` in a browser. Choose Lecturer View and enter the same lecturer key on the welcome page.
 4. Students use `http://localhost:3000/?session=4826&role=student` (localhost only works on the same computer).
@@ -17,6 +17,18 @@
 - Session state is stored in server memory; a restart clears answers and slide state. For persistent or multi-server production deployment, replace the in-memory store with a shared database and authentication for lecturers.
 - Students are anonymous, with a random tab-scoped token. Closing the tab clears the token. It is not an anti-cheating or formal assessment system.
 - Marks: 2 for correct on first attempt, 1 for correct on second, 0 otherwise. Written answers are self-assessed against a suggested response.
-- The QR image bundled in this package points to localhost, and must be regenerated for your deployed address.
+- The QR image bundled in this package points to https://wisuttorn.github.io/sabrina/?session=4826&role=student.
 - Run a single server process for a session. The server supports multiple concurrent browser clients using Server-Sent Events.
 - Student Back/Next navigates independently. Follow Lecturer returns to the presenter's slide. Lecturer controls slide synchronisation and answer reveal.
+
+## GitHub Pages deployment note
+
+The supplied QR code opens the GitHub Pages address above. However, **GitHub Pages hosts static files only** and cannot run the included `server.js` Node.js backend. Uploading the site to GitHub Pages by itself will show the pages but live responses, answer submissions, reveal controls, and slide synchronisation will not work.
+
+For live classroom features, deploy the Node.js server to a server host with HTTPS, and serve this site from that same host; regenerate the QR code to that live URL. Alternatively, replace the `/api/*` calls in `app.js` with calls to a hosted realtime backend and configure CORS and lecturer authentication. The current package has not been connected to the GitHub Pages site.
+
+The Subject Coordinator line appears only on the welcome page, not in the slide header.
+
+## Lecturer password
+
+Select Lecturer View and enter `Buss512` (case-sensitive). The server checks this password for lecturer actions. You can override the default by setting `LECTURER_KEY` in the server environment. For a public deployment, replace this shared password with a stronger secret and proper lecturer authentication. A static GitHub Pages upload cannot validate this password or run live classroom features.
