@@ -40,3 +40,7 @@ On `wisuttorn.github.io`, the lecturer password `Buss512Buss512` is now checked 
 ## New course cover page
 
 The first page is a large-text BUSS512 course cover with Subject Coordinator: Dr. Sabrina Chong underneath the subject name. The next page is the Topic 1 welcome with QR code, followed by 25 teaching slides. The coordinator is displayed on the course cover only.
+
+## Masked lecturer password entry
+
+The Lecturer View now uses a password dialog (`index.html`) with `type="password"`, replacing the visible JavaScript `prompt()` previously in `app.js`. The default is `Buss512Buss512` and is case-sensitive. The password field clears after a failed attempt. GitHub Pages still performs only client-side checking and cannot securely protect lecturer access.
