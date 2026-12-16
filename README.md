@@ -32,3 +32,7 @@ The Subject Coordinator line appears only on the welcome page, not in the slide 
 ## Lecturer password
 
 Select Lecturer View and enter `Buss512` (case-sensitive). The server checks this password for lecturer actions. You can override the default by setting `LECTURER_KEY` in the server environment. For a public deployment, replace this shared password with a stronger secret and proper lecturer authentication. A static GitHub Pages upload cannot validate this password or run live classroom features.
+
+## GitHub Pages password fallback
+
+On `wisuttorn.github.io`, the lecturer password `Buss512` is now checked locally in the browser to avoid the missing `/api/verify` endpoint error. This is a **convenience gate, not secure authentication**: a technically knowledgeable visitor can inspect the JavaScript and find the password. Do not use this for confidential data or assume lecturer content is protected. Live responses, slide sync, and answer reveal still require a real hosted backend. On the Node.js server, the password is verified server-side.
