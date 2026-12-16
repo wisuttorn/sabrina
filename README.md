@@ -54,3 +54,7 @@ The Topic 1 welcome page displays the QR code linking to `https://wisuttorn.gith
 The text Lecturer View and Student View buttons were removed. A lock icon beside the AUT logo opens password-protected presenter access. Scanning the QR opens the course cover directly. The presenter can broadcast the cover, topic welcome, and all 25 slides; student devices following the presenter update when the server broadcasts slide changes. Back and Next switch students to independent navigation; Follow Lecturer rejoins.
 
 **Important:** GitHub Pages alone does not run the server, so slide following will not work on `wisuttorn.github.io` until a real-time backend is deployed and connected. The files in this package provide the Node.js server implementation for deployment elsewhere.
+
+## Shared question screens and live choices
+
+Presenter and student see the same teaching slide and question/answer options. The presenter sees an additional anonymous response panel. Student radio/matching choices are sent on change, **before Submit**, to `/api/select`; submissions are separately tracked by `/api/submit`. Only the presenter sees the class aggregate. This requires the included Node.js backend; GitHub Pages alone cannot receive selections or broadcast slides. Text fields show only a typing indicator until the student submits, avoiding broadcasting incomplete text.
